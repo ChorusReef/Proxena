@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Proxena",
+  "version": "0.1.20",
+  "description": "Moiraine is an animated companion for ChatGPT with six idle expressions and gentle activity animations.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "proxena-companion@local.invalid",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "companion.html",
+        "renderer.js",
+        "expressions.js",
+        "companion.css",
+        "vendor/animator.js",
+        "assets/moiraine.png"
+      ],
+      "matches": [
+        "https://chatgpt.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Proxena companion settings",
+    "default_popup": "settings.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'; img-src 'self' data:"
+  }
+}
