@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxena Pulse · Adjutant</title>
+<link rel="stylesheet" href="/room.css">
+<script defer src="/portraits.js"></script>
+<script defer src="/room.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span id="mark"></span><div>Adjutant<small>Dot prototype · Offline</small></div></div>
+  <nav id="modes" aria-label="Conversation mode">
+    <button data-do="mode" data-mode="roundtable"><i data-icon="round"></i>Roundtable</button>
+    <button data-do="mode" data-mode="roleplay"><i data-icon="role"></i>Roleplay</button>
+    <button data-do="mode" data-mode="panel"><i data-icon="panel"></i>Panel</button>
+  </nav>
+  <div class="utilities"><span id="saved"></span><button data-do="backstage" aria-label="Backstage" title="Backstage and workspace files"><i data-icon="gear"></i><span>Backstage</span></button></div>
+</header>
+<main>
+  <section id="crew" aria-label="Choose who has the floor"></section>
+  <div class="layout">
+    <section class="room" aria-label="Conversation">
+      <div class="room-head"><div class="heading"><div class="eyebrow" id="kind"></div><h1 id="title"></h1></div>
+        <button data-do="score" class="mobile" aria-label="View the Score"><i data-icon="book"></i>Score</button>
+        <button id="run" data-do="run" class="primary"></button></div>
+      <div class="feed">
+        <div id="archive" role="log" aria-label="Transcript" tabindex="0"></div>
+        <nav id="rail" aria-label="Jump to a contribution"></nav>
+      </div>
+      <div class="desk">
+        <div class="transport" role="group" aria-label="Adjutant actions">
+          <button data-do="cue" title="Prepare and inspect a private worker cue"><i data-icon="cue"></i>Cue</button>
+          <button data-do="continue" title="Advance by one scripted contribution"><i data-icon="next"></i>Continue</button>
+          <button data-do="synthesize"><i data-icon="merge"></i>Synthesize</button>
+          <button data-do="stop" class="stop"><i data-icon="stop"></i>Stop</button>
+          <span id="suggestion"></span>
+        </div>
+        <form id="compose">
+          <div class="address">
+            <label>To <select id="target" aria-label="Address participant"></select></label>
+            <label id="whisper" hidden><input id="private" type="checkbox">Private</label>
+          </div>
+          <textarea id="text" rows="1" maxlength="4000" aria-label="Message" placeholder="Ask Adjutant to continue or summarize…"></textarea>
+          <button id="send" class="primary" aria-label="Send message" title="Send · Enter"><i data-icon="send"></i></button>
+        </form>
+        <div class="tips"><span id="help">Enter to send · Shift + Enter for a new line</span>
+          <button data-do="audition" title="Try a local Affective Form Audition">Try audition</button>
+          <button data-do="manual"><i data-icon="edit"></i>Add manual reply</button></div>
+      </div>
+    </section>
+    <aside id="score" aria-label="The Score">
+      <div class="score-head"><h2><i data-icon="book"></i>The Score</h2><span id="version"></span>
+      <button class="mobile" data-do="closeScore" aria-label="Back to room">Close</button></div>
+      <div id="scoreBody"></div>
+      <button data-do="register" id="register"></button>
+    </aside>
+  </div>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="dialogTitle"><h2 id="sheetTitle"></h2><button data-do="close" aria-label="Close" autofocus><i data-icon="close"></i></button></div>
+  <div id="details"></div><p id="inlineError" role="alert" hidden></p>
+</dialog>
+<input id="restoreFile" type="file" accept=".json,.polycond.json" hidden>
+</body></html>

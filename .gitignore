@@ -1,2 +1,14 @@
-/dist/
+# Live and private Polyphonic data
+/data/
+/backups/
+/checkpoints/
+*.polycond.json
+*.polycond.checkpoint
+*.polycond.previous
+*.polycond*.tmp
+
+# Codex workspace metadata and generated caches
+/.agents/
+/.codex/
 __pycache__/
+*.py[cod]
